@@ -1,113 +1,117 @@
 import java.util.*;
+
 public class TicTacToe {
- private char board[][];
- private char currentPlayer;
- private static final char  EMPTY=' ';
 
-public TicTacToe(){
- board= new char[3][3];
- initBoard();
- currentPlayer='X';
-}
+    private char[][] board;
+    private char currentPlayer;
+    private static final char EMPTY = ' ';
 
-private void  initBoard(){
- for(int i=0;i<3;i++){
-    for(int j=0;j<3;j++){
-        board[i][j]=EMPTY;
+    public TicTacToe() {
+        board = new char[3][3];
+        initBoard();
+        currentPlayer = 'X';
     }
- }
-}
 
-private void printBoard(){
-System.out.println();
-System.out.println("\n  1 2 3");
-for(int i=0;i<3;i++){
-    System.out.print((i+1)+" ");
-    for(int j=0;j<3;j++){
-    char c=(board[i][j]==EMPTY)? '-':board[i][j];
- System.out.print(c);
-if(j<2){
-    System.out.print("|");
-}
-System.out.println();
-if(i<2){
-    System.out.println("  -----");
-}
+    private void initBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = EMPTY;
+            }
+        }
     }
-//System.out.println();
-}
-}
-private boolean makeMove(int r,int c){
-    if(r<0 || r>2 || c<0 || c>2)  return false;
-    if(board[r][c]!=EMPTY) return false;
-    board[r][c]=currentPlayer;
-    return true;
-}
 
-private boolean checkwin(int player){
-    for(int i=0;i<3;i++){
-        if(board[i][0]==player && board[i][1]==player && board[i][2]==player) return true;
+    private void printBoard() {
+        System.out.println("\n  1 2 3");
+        for (int i = 0; i < 3; i++) {
+            System.out.print((i + 1) + " ");
+            for (int j = 0; j < 3; j++) {
+                char c = (board[i][j] == EMPTY) ? '-' : board[i][j];
+                System.out.print(c);
+                if (j < 2) System.out.print("|");
+            }
+            System.out.println();
+            if (i < 2) System.out.println("  -----");
+        }
     }
-    for(int j=0;j<3;j++){
-        if(board[0][j]==player && board[1][j]==player && board[2][j]==player) return true;
+
+    private boolean makeMove(int r, int c) {
+        if (r < 0 || r > 2 || c < 0 || c > 2) return false;
+        if (board[r][c] != EMPTY) return false;
+        board[r][c] = currentPlayer;
+        return true;
     }
-   if(board[0][0]==player && board[1][1]==player && board[2][2]==player) return true;
-   if(board[0][2]==player && board[1][1]==player && board[2][0]==player) return true;
-   return false;
-}
 
+    private boolean checkWin(char player) {
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == player && board[i][1] == player && board[i][2] == player)
+                return true;
+        }
+        for (int j = 0; j < 3; j++) {
+            if (board[0][j] == player && board[1][j] == player && board[2][j] == player)
+                return true;
+        }
+        if (board[0][0] == player && board[1][1] == player && board[2][2] == player)
+            return true;
+        if (board[0][2] == player && board[1][1] == player && board[2][0] == player)
+            return true;
 
-private boolean Boardfull(){
-for(int i=0;i<3;i++){
-    for(int j=0;j<3;j++){
-        if(board[i][j]==EMPTY)
         return false;
     }
-}
-return true;
-}
 
-private void switchPlayer(){
-    currentPlayer=(currentPlayer=='X')?'O':'X';
-}
+    private boolean boardFull() {
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                if (board[i][j] == EMPTY)
+                    return false;
+        return true;
+    }
 
-public void play(){
-Scanner sc =new Scanner(System.in);
-System.out.println("Welcome to the Tic Tac Toe game");
-while(true){
-    printBoard();
-    System.out.println("player :"+ currentPlayer+"make ur move (rows)(col) separated by the spaces");
-    int row,col;
-    try{
-        row=sc.nextInt();
-        col=sc.nextInt();
+    private void switchPlayer() {
+        currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
     }
-    catch(Exception e){
-        System.out.println("Invalid input. only integers are allowed");
-        sc.nextLine();
-        continue;
-    }
-    row--;col--;
-    if(!makeMove(row,col)){
-        System.out.println("Invalid input.out of range or already filled.");
-    }
-    if(checkwin(currentPlayer)){
-        printBoard();
-        System.out.println("player:"+currentPlayer+" won the game. Congranlations.");
-    }
-    if(Boardfull()){
-        printBoard();
-        System.out.println("completed the game");
-        continue;
-    }
-    switchPlayer();
-}
-}
-public static void main(String[] args){
-TicTacToe game=new TicTacToe();
-game.play();
-}
 
+    public void play() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Welcome to Tic Tac Toe!");
+
+        while (true) {
+            printBoard();
+            System.out.print("Player " + currentPlayer + ", enter row and column: ");
+
+            int row, col;
+            try {
+                row = sc.nextInt() - 1;
+                col = sc.nextInt() - 1;
+            } catch (Exception e) {
+                System.out.println("Invalid input. Enter numbers only.");
+                sc.nextLine();
+                continue;
+            }
+
+            if (!makeMove(row, col)) {
+                System.out.println("Invalid move. Try again.");
+                continue;
+            }
+
+            if (checkWin(currentPlayer)) {
+                printBoard();
+                System.out.println("Congratulations Player " + currentPlayer + " wins!");
+                break;
+            }
+
+            if (boardFull()) {
+                printBoard();
+                System.out.println("🤝 It's a draw!");
+                break;
+            }
+
+            switchPlayer();
+        }
+        sc.close();
+    }
+
+    public static void main(String[] args) {
+        TicTacToe game = new TicTacToe();
+        game.play();
+    }
 }
-
-
